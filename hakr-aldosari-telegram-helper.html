@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>هكر الدوسري ✈️ | مساعد فك حظر تيليجرام</title>
+<style>
+:root{color-scheme:dark;--red:#ed2337;--bg:#090909;--panel:#151515;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#321016 0,#090909 48%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;min-height:100vh;padding:24px 14px}
+main{max-width:650px;margin:0 auto}.brand{text-align:center;margin:18px 0 28px}.plane{font-size:32px}.brand h1{margin:8px 0 4px;font-size:28px}.brand p{color:#c7c7c7;margin:0}
+.panel{background:rgba(21,21,21,.96);border:1px solid #3a2427;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #0008}
+h2{font-size:19px;margin:0 0 12px}.hint{color:var(--muted);font-size:14px;line-height:1.8}
+label{display:block;margin:15px 0 7px;font-weight:650}select,textarea{width:100%;border:1px solid #484848;border-radius:12px;background:#0c0c0c;color:white;padding:13px;font:inherit}
+textarea{min-height:180px;resize:vertical;direction:auto;line-height:1.8}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+button,a.btn{border:0;border-radius:12px;padding:13px 12px;font:inherit;font-weight:750;text-align:center;text-decoration:none;cursor:pointer}
+.primary{background:var(--red);color:white}.secondary{background:#292929;color:white;border:1px solid #444}
+.note{border-right:3px solid var(--red);padding:10px 12px;background:#241417;border-radius:8px;color:#e9dadd;font-size:13px;line-height:1.8}
+footer{text-align:center;color:#888;font-size:12px;padding:20px}
+@media(max-width:420px){.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand">
+<div class="plane">✈️</div>
+<h1>هكْـر الدوسري</h1>
+<p>مساعد طلب مراجعة حظر تيليجرام</p>
+</header>
+
+<section class="panel">
+<h2>جهّز رسالة الاعتراض</h2>
+<p class="hint">اختر اللغة ونوع المشكلة، وبعدها جهّز رسالة تقدر تنسخها وترسلها بنفسك إلى دعم تيليجرام.</p>
+<label for="lang">لغة الرسالة</label>
+<select id="lang"><option value="en">English</option><option value="ar">العربية</option></select>
+<label for="problem">نوع المشكلة</label>
+<select id="problem">
+<option value="banned">رقم الهاتف محظور عند تسجيل الدخول</option>
+<option value="limited">الحساب محدود ولا أستطيع مراسلة الآخرين</option>
+<option value="other">مشكلة أخرى في الحساب</option>
+</select>
+<label for="message">رسالة الاعتراض</label>
+<textarea id="message" spellcheck="false"></textarea>
+<div class="actions">
+<button class="primary" id="copy">نسخ الرسالة</button>
+<a class="btn secondary" href="https://telegram.org/support" target="_blank" rel="noopener">فتح دعم تيليجرام</a>
+</div>
+<p class="hint" id="status" aria-live="polite">الرسالة نموذج عام؛ عدّلها لتطابق مشكلتك قبل الإرسال.</p>
+</section>
+
+<section class="panel">
+<h2>طريقة الاستخدام</h2>
+<ol class="hint">
+<li>اختر نوع الحظر واللغة.</li>
+<li>انسخ الرسالة وعدّلها إذا احتجت.</li>
+<li>افتح دعم تيليجرام الرسمي وأرسل الطلب.</li>
+</ol>
+<div class="note">تنبيه: هذه الأداة لا تفك الحظر تلقائيًا ولا تتصل بحسابك. لا تدخل رمز تسجيل الدخول أو كلمة المرور هنا، ولا تدفع لأي شخص يدّعي أنه يستطيع فك الحظر.</div>
+</section>
+<footer>هكر الدوسري ✈️ · أداة مساعدة مستقلة غير تابعة لتيليجرام</footer>
+</main>
+<script>
+const lang=document.getElementById('lang'), problem=document.getElementById('problem'), message=document.getElementById('message'), status=document.getElementById('status');
+function update(){
+ const en=lang.value==='en', type=problem.value;
+ const english={
+  banned:"Hello Telegram Support,\\n\\nMy phone number appears to be banned when I try to sign in. I believe this may be a mistake. Please review the restriction on my number and let me know if any further information is needed.\\n\\nThank you.",
+  limited:"Hello Telegram Support,\\n\\nMy account appears to be limited, and I cannot message other users. I would appreciate a review of this restriction. Please let me know if I can provide any additional information.\\n\\nThank you.",
+  other:"Hello Telegram Support,\\n\\nI am having an issue accessing or using my Telegram account. Please review my situation and advise me on the appropriate next steps.\\n\\nThank you."
+ };
+ const arabic={
+  banned:"مرحبًا فريق دعم تيليجرام،\\n\\nيظهر لي أن رقم هاتفي محظور عند محاولة تسجيل الدخول. أعتقد أن الحظر قد يكون بالخطأ، وأرجو مراجعة حالة الرقم وإفادتي إذا كنتم بحاجة إلى أي معلومات إضافية.\\n\\nشكرًا لكم.",
+  limited:"مرحبًا فريق دعم تيليجرام،\\n\\nيبدو أن حسابي مقيّد ولا أستطيع مراسلة المستخدمين. أرجو مراجعة هذا التقييد وإفادتي إذا كانت هناك معلومات إضافية مطلوبة.\\n\\nشكرًا لكم.",
+  other:"مرحبًا فريق دعم تيليجرام،\\n\\nأواجه مشكلة في الوصول إلى حسابي أو استخدامه. أرجو مراجعة المشكلة وإرشادي إلى الخطوات المناسبة لحلها.\\n\\nشكرًا لكم."
+ };
+ message.value=(en?english:arabic)[type];
+}
+lang.addEventListener('change',update);problem.addEventListener('change',update);
+document.getElementById('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(message.value);status.textContent='تم نسخ الرسالة. افتح صفحة الدعم والصقها هناك.';}
+ catch(e){message.focus();message.select();status.textContent='حدد النص وانسخه يدويًا من هنا.';}
+});
+update();
+</script>
+</body>
+</html>
